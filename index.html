@@ -1,428 +1,694 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orepuki Classic Car & Bike Destination | Southland, NZ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orepuki Classic Car &amp; Bike Destination | Southland, NZ</title>
+  <meta name="description" content="A must-visit destination on the Southern Scenic Route — stunning vintage vehicles, classic cars, and motorcycles in the heart of Orepuki, Southland.">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --primary: #1a1208;
-      --secondary: #2b1f0a;
-      --accent: #e8890c;
-      --accent-light: #f5a832;
-      --text: #f0ebe0;
-      --muted: #a89b80;
-      --surface: #251a09;
-      --card-bg: #1e1508;
-      --off-white: #f7f3ec;
+      --primary: #111111;
+      --primary-light: #1c1c1c;
+      --secondary: #2b2b2b;
+      --accent: #c8960c;
+      --accent-light: #e8b033;
+      --text-light: #f2ede4;
+      --text-muted: #a09585;
+      --off-white: #f8f6f1;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', sans-serif;
-      background: var(--primary);
-      color: var(--text);
+      color: #222;
+      background: var(--off-white);
       overflow-x: hidden;
     }
 
-    h1, h2, h3, h4 { font-family: 'Syne', sans-serif; }
-
-    /* ── NAV ── */
+    /* NAV */
     nav {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 100;
+      width: 100%;
       padding: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: background 0.3s, backdrop-filter 0.3s, box-shadow 0.3s;
+      z-index: 1000;
+      transition: background 0.35s, backdrop-filter 0.35s, box-shadow 0.35s;
     }
-    nav.scrolled {
-      background: rgba(26,18,8,0.92);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 2px 20px rgba(0,0,0,0.4);
-    }
-    .nav-logo {
-      padding: 1rem 1.25rem;
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--accent);
-      text-decoration: none;
-      line-height: 1.2;
-    }
-    .nav-logo span { display: block; font-size: 0.65rem; font-weight: 400; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
-    .nav-links { display: flex; align-items: center; gap: 0.25rem; padding-right: 1rem; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; padding: 0.5rem 0.75rem; border-radius: 6px; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta {
-      padding: 0.55rem 1.1rem;
-      background: var(--accent);
-      color: #1a1208;
-      font-weight: 600;
-      font-size: 0.85rem;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: background 0.2s, transform 0.2s;
-      margin-left: 0.5rem;
-    }
-    .nav-cta:hover { background: var(--accent-light); transform: translateY(-1px); }
 
-    /* ── HERO ── */
+    nav.scrolled {
+      background: rgba(17, 17, 17, 0.93);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.45);
+    }
+
+    .nav-logo {
+      padding: 0.85rem 1rem;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .nav-logo-line1 {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 900;
+      font-size: 1rem;
+      color: #fff;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-logo-line1 span { color: var(--accent); }
+
+    .nav-logo-line2 {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 400;
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.42);
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .nav-cta {
+      margin-right: 1rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--accent);
+      color: #111;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-decoration: none;
+      border-radius: 7px;
+      letter-spacing: 0.3px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(200,150,12,0.38);
+    }
+
+    /* HERO */
     .hero {
+      height: 100vh;
+      min-height: 620px;
       position: relative;
-      min-height: 100vh;
       display: flex;
       align-items: center;
       overflow: hidden;
     }
+
     .hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80');
+      background-image: url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1800&q=85');
       background-size: cover;
       background-position: center 40%;
-      filter: brightness(0.45);
+      transform: scale(1.06);
+      transition: transform 9s ease-out;
     }
+
+    .hero-bg.loaded { transform: scale(1); }
+
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(26,18,8,0.7) 0%, transparent 60%),
-                  linear-gradient(to top, rgba(26,18,8,0.9) 0%, transparent 40%);
+      background: linear-gradient(120deg, rgba(17,17,17,0.82) 0%, rgba(17,17,17,0.55) 55%, rgba(200,150,12,0.12) 100%);
     }
+
     .hero-content {
       position: relative;
       z-index: 1;
-      max-width: 740px;
-      padding: 8rem 5vw 5rem;
+      padding: 0 2rem 0 5%;
+      max-width: 780px;
     }
-    .hero-badge {
+
+    .hero-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: rgba(232,137,12,0.15);
-      border: 1px solid rgba(232,137,12,0.35);
-      color: var(--accent-light);
+      gap: 0.6rem;
+      font-family: 'Raleway', sans-serif;
       font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
+      font-weight: 700;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      padding: 0.4rem 0.9rem;
-      border-radius: 50px;
+      color: var(--accent);
       margin-bottom: 1.5rem;
     }
-    .hero h1 {
-      font-size: clamp(2.8rem, 6vw, 5rem);
-      font-weight: 800;
-      line-height: 1.05;
-      color: #fff;
-      margin-bottom: 1.25rem;
-    }
-    .hero h1 em { color: var(--accent); font-style: normal; }
-    .hero p {
-      font-size: 1.15rem;
-      color: rgba(240,235,224,0.8);
-      line-height: 1.7;
-      max-width: 520px;
-      margin-bottom: 2.25rem;
-    }
-    .hero-buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
       background: var(--accent);
-      color: #1a1208;
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 0.85rem 1.75rem;
-      border-radius: 10px;
-      text-decoration: none;
-      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 20px rgba(232,137,12,0.35);
     }
-    .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 6px 28px rgba(232,137,12,0.45); }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: transparent;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 0.85rem 1.75rem;
-      border-radius: 10px;
-      text-decoration: none;
-      border: 1px solid rgba(240,235,224,0.25);
-      transition: border-color 0.2s, background 0.2s;
+
+    .hero h1 {
+      font-family: 'Raleway', sans-serif;
+      font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.08;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
     }
-    .btn-secondary:hover { border-color: var(--accent); background: rgba(232,137,12,0.08); }
 
-    .hero-stats {
-      position: absolute;
-      bottom: 2.5rem;
-      right: 5vw;
-      display: flex;
-      gap: 2.5rem;
-      z-index: 1;
-    }
-    .stat { text-align: right; }
-    .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--accent); line-height: 1; }
-    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.2rem; }
-
-    /* ── SECTIONS SHARED ── */
-    section { padding: 6rem 5vw; }
-
-    .section-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
+    .hero h1 em {
+      font-style: normal;
       color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
     }
-    .section-label::before { content: ''; width: 28px; height: 2px; background: var(--accent); display: block; }
 
-    /* ── ABOUT ── */
-    .about {
-      background: var(--surface);
-      clip-path: polygon(0 3%, 100% 0, 100% 97%, 0 100%);
-      padding: 8rem 5vw;
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.78);
+      font-weight: 300;
+      line-height: 1.75;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
     }
-    .about-grid {
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-gold {
+      display: inline-block;
+      padding: 0.95rem 2.25rem;
+      background: var(--accent);
+      color: #111;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 0.975rem;
+      text-decoration: none;
+      border-radius: 8px;
+      border: 2px solid var(--accent);
+      transition: background 0.22s, transform 0.22s, box-shadow 0.22s;
+    }
+
+    .btn-gold:hover {
+      background: var(--accent-light);
+      border-color: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(200,150,12,0.42);
+    }
+
+    .btn-ghost {
+      display: inline-block;
+      padding: 0.95rem 2.25rem;
+      background: transparent;
+      color: #fff;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 600;
+      font-size: 0.975rem;
+      text-decoration: none;
+      border-radius: 8px;
+      border: 2px solid rgba(255,255,255,0.45);
+      transition: border-color 0.22s, background 0.22s;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-scroll-cue {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.38);
+      font-size: 0.68rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .scroll-bar {
+      width: 1px;
+      height: 38px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.3; transform: scaleY(0.5); transform-origin: top; }
+      50% { opacity: 1; transform: scaleY(1); transform-origin: top; }
+    }
+
+    /* SECTION SHARED */
+    section { padding: 6rem 5%; }
+
+    .section-tag {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.7rem;
+    }
+
+    .section-heading {
+      font-family: 'Raleway', sans-serif;
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-weight: 800;
+      color: #111;
+      line-height: 1.14;
+      margin-bottom: 1rem;
+      letter-spacing: -0.3px;
+    }
+
+    .section-heading.white { color: #fff; }
+
+    .section-body {
+      font-size: 1rem;
+      color: #666;
+      line-height: 1.78;
+      max-width: 540px;
+    }
+
+    .section-body.light { color: rgba(255,255,255,0.68); }
+
+    /* ABOUT */
+    .about {
+      background: #fff;
+      clip-path: polygon(0 0, 100% 0, 100% 93%, 0 100%);
+      padding-bottom: 9rem;
+    }
+
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 5rem;
       align-items: center;
-      max-width: 1100px;
-      margin: 0 auto;
     }
-    .about-img {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .about-img img {
+
+    .about-img-wrap { position: relative; }
+
+    .about-img-wrap img {
       width: 100%;
-      height: 420px;
+      height: 480px;
       object-fit: cover;
-      border-radius: 16px;
+      border-radius: 18px;
       display: block;
     }
-    .about-img-accent {
-      position: absolute;
-      bottom: -1rem;
-      right: -1rem;
-      width: 130px;
-      height: 130px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 4px solid var(--surface);
-    }
-    .about-img-accent img { width: 100%; height: 100%; object-fit: cover; }
-    .about-text h2 { font-size: 2.4rem; font-weight: 800; line-height: 1.15; margin-bottom: 1.25rem; }
-    .about-text h2 span { color: var(--accent); }
-    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; font-size: 1rem; }
-    .about-features { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
-    .feature-item { display: flex; align-items: center; gap: 0.75rem; color: var(--text); font-size: 0.9rem; }
-    .feature-icon { width: 28px; height: 28px; background: rgba(232,137,12,0.15); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
 
-    /* ── EXPERIENCES ── */
-    .experiences { max-width: 1100px; margin: 0 auto; }
-    .experiences-header { text-align: center; margin-bottom: 3.5rem; }
-    .experiences-header h2 { font-size: 2.4rem; font-weight: 800; margin-bottom: 0.75rem; }
-    .experiences-header p { color: var(--muted); max-width: 500px; margin: 0 auto; line-height: 1.7; }
-    .exp-grid {
+    .about-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      right: -1.5rem;
+      background: var(--accent);
+      color: #111;
+      padding: 1rem 1.4rem;
+      border-radius: 12px;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      line-height: 1.35;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.22);
+      text-align: center;
+    }
+
+    .about-text { padding: 0.5rem 0; }
+
+    .about-features { margin-top: 2.25rem; display: flex; flex-direction: column; gap: 1.1rem; }
+
+    .about-feat { display: flex; align-items: flex-start; gap: 1rem; }
+
+    .feat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(200,150,12,0.1);
+      border: 1px solid rgba(200,150,12,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .feat-body h4 {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #1a1a1a;
+      margin-bottom: 0.2rem;
+    }
+
+    .feat-body p { font-size: 0.875rem; color: #777; line-height: 1.65; }
+
+    /* SERVICES */
+    .services { background: var(--off-white); padding-top: 7rem; }
+
+    .services-inner { max-width: 1200px; margin: 0 auto; }
+
+    .services-head { max-width: 560px; margin-bottom: 3.5rem; }
+
+    .services-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
+      gap: 1.75rem;
     }
-    .exp-card {
-      background: var(--card-bg);
-      border: 1px solid rgba(232,137,12,0.12);
+
+    .svc-card {
+      background: #fff;
       border-radius: 16px;
-      overflow: hidden;
-      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      padding: 2rem 1.75rem;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 4px 22px rgba(0,0,0,0.05);
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(28px);
     }
-    .exp-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s, border-color 0.3s; }
-    .exp-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.4); border-color: rgba(232,137,12,0.3); }
-    .exp-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
-    .exp-card-body { padding: 1.4rem; }
-    .exp-card-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
-    .exp-card-body p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
 
-    /* ── GALLERY ── */
-    .gallery-section {
-      background: var(--secondary);
-      padding: 6rem 5vw;
-      clip-path: polygon(0 0, 100% 3%, 100% 100%, 0 97%);
+    .svc-card.visible { opacity: 1; transform: translateY(0); }
+
+    .svc-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 38px rgba(0,0,0,0.1);
     }
-    .gallery-inner { max-width: 1100px; margin: 0 auto; }
-    .gallery-header { margin-bottom: 2.5rem; }
-    .gallery-header h2 { font-size: 2.2rem; font-weight: 800; }
+
+    .svc-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .svc-card h3 {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #111;
+      margin-bottom: 0.75rem;
+    }
+
+    .svc-card p { font-size: 0.875rem; color: #666; line-height: 1.72; }
+
+    /* GALLERY */
+    .gallery {
+      background: var(--primary);
+      clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+      padding: 10rem 5%;
+    }
+
+    .gallery-inner { max-width: 1200px; margin: 0 auto; }
+
+    .gallery-head { text-align: center; margin-bottom: 3.5rem; }
+
     .gallery-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      grid-template-rows: 220px 220px;
-      gap: 1rem;
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .gallery-item { overflow: hidden; }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
-    .gallery-item:hover img { transform: scale(1.06); }
-    .gallery-item.tall { grid-row: span 2; }
-
-    /* ── REVIEWS ── */
-    .reviews { max-width: 1100px; margin: 0 auto; }
-    .reviews-header { text-align: center; margin-bottom: 3rem; }
-    .reviews-header h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; }
-    .rating-summary { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 0.5rem; }
-    .stars-big { color: #f5c518; font-size: 1.5rem; letter-spacing: 2px; }
-    .rating-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--accent); }
-    .rating-count { color: var(--muted); font-size: 0.9rem; }
-    .reviews-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.25rem;
     }
-    .review-card {
-      background: var(--card-bg);
-      border: 1px solid rgba(255,255,255,0.06);
+
+    .gal-item {
       border-radius: 14px;
-      padding: 1.5rem;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.5s, transform 0.5s;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
     }
-    .review-card.visible { opacity: 1; transform: translateY(0); }
-    .review-stars { color: #f5c518; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 0.75rem; }
-    .review-text { color: var(--muted); font-size: 0.88rem; line-height: 1.65; margin-bottom: 1.1rem; font-style: italic; }
-    .review-author { display: flex; align-items: center; gap: 0.75rem; }
-    .review-avatar {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), #b85f00);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 0.85rem; color: #1a1208;
+
+    .gal-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease, filter 0.3s;
+    }
+
+    .gal-item:hover img { transform: scale(1.08); filter: brightness(1.1); }
+
+    .gal-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17,17,17,0.65) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gal-item:hover .gal-overlay { opacity: 1; }
+
+    /* REVIEWS */
+    .reviews { background: var(--off-white); padding-top: 8rem; }
+
+    .reviews-inner { max-width: 1200px; margin: 0 auto; }
+
+    .reviews-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .reviews-score { display: flex; align-items: center; gap: 1rem; }
+
+    .score-num {
+      font-family: 'Raleway', sans-serif;
+      font-size: 3.6rem;
+      font-weight: 900;
+      color: #111;
+      line-height: 1;
+    }
+
+    .score-detail .stars { color: #f5a623; font-size: 1.25rem; }
+    .score-detail .label { font-size: 0.8rem; color: #999; margin-top: 0.2rem; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .rev-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.75rem;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      opacity: 0;
+      transform: translateY(22px);
+    }
+
+    .rev-card.visible { opacity: 1; transform: translateY(0); }
+
+    .rev-stars { color: #f5a623; font-size: 1rem; margin-bottom: 1rem; }
+
+    .rev-text { font-size: 0.875rem; color: #555; line-height: 1.75; margin-bottom: 1.3rem; }
+
+    .rev-author { display: flex; align-items: center; gap: 0.75rem; }
+
+    .rev-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #111;
       flex-shrink: 0;
     }
-    .review-name { font-weight: 600; font-size: 0.88rem; }
-    .review-meta { color: var(--muted); font-size: 0.75rem; }
-    .google-badge { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 2.5rem; color: var(--muted); font-size: 0.8rem; }
 
-    /* ── CONTACT ── */
-    .contact-section {
-      background: var(--surface);
-      clip-path: polygon(0 3%, 100% 0, 100% 100%, 0 100%);
-      padding: 8rem 5vw 6rem;
+    .rev-name { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 0.875rem; color: #111; }
+    .rev-date { font-size: 0.75rem; color: #bbb; }
+
+    /* CONTACT */
+    .contact {
+      background: var(--primary);
+      clip-path: polygon(0 4%, 100% 0, 100% 100%, 0 100%);
+      padding: 9rem 5% 6rem;
     }
+
     .contact-inner {
-      max-width: 1000px;
+      max-width: 1100px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
+      grid-template-columns: 1fr 1.35fr;
       gap: 5rem;
       align-items: start;
     }
-    .contact-info h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 1rem; }
-    .contact-info h2 span { color: var(--accent); }
-    .contact-info p { color: var(--muted); line-height: 1.75; margin-bottom: 2rem; }
-    .contact-details { display: flex; flex-direction: column; gap: 1rem; }
-    .contact-item { display: flex; align-items: flex-start; gap: 0.9rem; }
-    .contact-icon { width: 40px; height: 40px; background: rgba(232,137,12,0.12); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
-    .contact-item-text strong { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.2rem; }
-    .contact-item-text span { color: var(--muted); font-size: 0.9rem; }
-    .contact-item-text a { color: var(--text); text-decoration: none; }
-    .contact-item-text a:hover { color: var(--accent); }
 
-    .contact-form {
-      background: var(--card-bg);
-      border: 1px solid rgba(232,137,12,0.12);
-      border-radius: 18px;
-      padding: 2.25rem;
+    .contact-left .section-heading { color: #fff; margin-bottom: 1.2rem; }
+    .contact-left .section-body { color: rgba(255,255,255,0.62); margin-bottom: 2.5rem; }
+
+    .contact-items { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .c-item { display: flex; align-items: center; gap: 1rem; }
+
+    .c-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(200,150,12,0.12);
+      border: 1px solid rgba(200,150,12,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
     }
-    .contact-form h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
-    .form-group label { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      background: rgba(255,255,255,0.04);
+
+    .c-text strong { display: block; font-weight: 600; font-size: 0.85rem; color: #fff; margin-bottom: 0.15rem; }
+    .c-text span { font-size: 0.875rem; color: rgba(255,255,255,0.6); }
+    .c-text a { font-size: 0.875rem; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+    .c-text a:hover { color: var(--accent); }
+
+    .form-box {
+      background: rgba(255,255,255,0.045);
       border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 8px;
-      color: var(--text);
+      border-radius: 20px;
+      padding: 2.5rem;
+    }
+
+    .form-box h3 {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 1.75rem;
+    }
+
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+
+    .f-group { margin-bottom: 1rem; }
+
+    .f-group label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.45rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .f-group input,
+    .f-group select,
+    .f-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 10px;
+      color: #fff;
       font-family: 'Inter', sans-serif;
       font-size: 0.9rem;
-      padding: 0.7rem 0.9rem;
       outline: none;
-      transition: border-color 0.2s;
-      width: 100%;
+      transition: border-color 0.2s, background 0.2s;
+      -webkit-appearance: none;
     }
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus { border-color: var(--accent); }
-    .form-group select option { background: #1a1208; }
-    .form-group textarea { resize: vertical; min-height: 110px; }
-    .form-submit {
+
+    .f-group input::placeholder,
+    .f-group textarea::placeholder { color: rgba(255,255,255,0.28); }
+
+    .f-group input:focus,
+    .f-group select:focus,
+    .f-group textarea:focus {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.09);
+    }
+
+    .f-group select option { background: #1c1c1c; color: #fff; }
+    .f-group textarea { resize: vertical; min-height: 120px; }
+
+    .f-submit {
       width: 100%;
-      padding: 0.9rem;
+      margin-top: 0.5rem;
+      padding: 1rem;
       background: var(--accent);
-      color: #1a1208;
+      color: #111;
+      font-family: 'Raleway', sans-serif;
       font-weight: 700;
-      font-size: 0.95rem;
-      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
       border: none;
       border-radius: 10px;
       cursor: pointer;
-      transition: background 0.2s, transform 0.2s;
+      letter-spacing: 0.3px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
     }
-    .form-submit:hover { background: var(--accent-light); transform: translateY(-1px); }
 
-    /* ── FOOTER ── */
-    footer {
-      background: #100c04;
-      padding: 2.5rem 5vw;
+    .f-submit:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(200,150,12,0.38);
+    }
+
+    /* FOOTER */
+    footer { background: #080808; padding: 3rem 5%; }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
       flex-wrap: wrap;
-      border-top: 1px solid rgba(255,255,255,0.06);
+      gap: 1.5rem;
     }
-    .footer-brand { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; color: var(--accent); }
-    .footer-brand span { display: block; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; }
-    footer p { color: var(--muted); font-size: 0.8rem; }
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
-      .exp-grid, .reviews-grid { grid-template-columns: 1fr 1fr; }
-      .about-img { display: none; }
-      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
-      .gallery-item.tall { grid-row: span 1; }
-      .hero-stats { display: none; }
+    .f-logo { font-family: 'Raleway', sans-serif; font-weight: 800; font-size: 1rem; color: #fff; }
+    .f-logo span { color: var(--accent); }
+
+    .f-links { display: flex; gap: 1.75rem; list-style: none; }
+
+    .f-links a { font-size: 0.83rem; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+    .f-links a:hover { color: var(--accent); }
+
+    .f-copy { font-size: 0.78rem; color: rgba(255,255,255,0.28); }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
-    @media (max-width: 600px) {
-      .exp-grid, .reviews-grid { grid-template-columns: 1fr; }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-badge { right: 1rem; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    @media (max-width: 620px) {
+      section { padding: 4rem 1.25rem; }
+      .hero-content { padding: 0 1.25rem; }
+      .services-grid { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .nav-links a { display: none; }
-      .hero-content { padding: 7rem 1.5rem 4rem; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .f-row { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .f-links { flex-wrap: wrap; justify-content: center; }
     }
   </style>
 </head>
@@ -430,311 +696,276 @@
 
   <!-- NAV -->
   <nav id="navbar">
-    <a class="nav-logo" href="#">
-      Orepuki Classic Car &amp; Bike
-      <span>Southland, New Zealand</span>
+    <a href="#home" class="nav-logo">
+      <span class="nav-logo-line1">Orepuki <span>Classic</span> Car &amp; Bike</span>
+      <span class="nav-logo-line2">Southland, New Zealand</span>
     </a>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#experiences">Experiences</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#contact" class="nav-cta">Plan a Visit</a>
-    </div>
+    <a href="#contact" class="nav-cta">Plan Your Visit</a>
   </nav>
 
   <!-- HERO -->
   <section class="hero" id="home">
-    <div class="hero-bg"></div>
+    <div class="hero-bg" id="heroBg"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <div class="hero-badge">📍 Orepuki, Southland</div>
-      <h1>Where Classic Cars &amp;<br><em>Bikes Come Alive</em></h1>
-      <p>Step into a living time capsule on the edge of the Southern Scenic Route. Orepuki's iconic destination brings together rare machinery, stunning coastal scenery, and the people who love it.</p>
-      <div class="hero-buttons">
-        <a href="#contact" class="btn-primary">Plan Your Visit →</a>
-        <a href="#experiences" class="btn-secondary">What's Here</a>
+      <div class="hero-eyebrow">Southern Scenic Route &middot; Orepuki, Southland</div>
+      <h1>Where <em>Classic Cars</em><br>&amp; Bikes Come Alive</h1>
+      <p class="hero-sub">A must-visit destination on New Zealand's Southern Scenic Route — featuring stunning vintage vehicles, passionate stories, and a genuine slice of Southland's motoring history.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-gold">Plan Your Visit</a>
+        <a href="#gallery" class="btn-ghost">View the Collection</a>
       </div>
     </div>
-    <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-num">100+</div>
-        <div class="stat-label">Classic Vehicles</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">4.8★</div>
-        <div class="stat-label">Google Rating</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">SH99</div>
-        <div class="stat-label">Southern Scenic Route</div>
-      </div>
+    <div class="hero-scroll-cue">
+      <div class="scroll-bar"></div>
+      Scroll
     </div>
   </section>
 
   <!-- ABOUT -->
   <section class="about" id="about">
-    <div class="about-grid">
-      <div class="about-img">
-        <img src="https://images.unsplash.com/photo-1566472960-5d8b8b1ea1e8?w=800&q=80" alt="Classic cars at Orepuki" loading="lazy" />
-        <div class="about-img-accent">
-          <img src="https://images.unsplash.com/photo-1568772585407-9f217f5dd498?w=400&q=80" alt="Classic motorcycle" loading="lazy" />
-        </div>
+    <div class="about-inner">
+      <div class="about-img-wrap reveal">
+        <img
+          src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=900&q=85"
+          alt="Classic vintage car on display at Orepuki Classic Car and Bike Destination"
+        >
+        <div class="about-badge">Orepuki's<br>Hidden Gem</div>
       </div>
-      <div class="about-text">
-        <div class="section-label">Our Story</div>
-        <h2>A Destination Unlike<br><span>Any Other in NZ</span></h2>
-        <p>Tucked along the Southern Scenic Route between Invercargill and Tuatapere, Orepuki Classic Car and Bike Destination is a must-stop for anyone who appreciates the golden age of motoring.</p>
-        <p>We've curated a remarkable collection of vehicles — from shining American muscle to nimble European classics, British iron to local New Zealand history on two and four wheels. Each piece has a story worth hearing.</p>
+      <div class="about-text reveal">
+        <div class="section-tag">About Us</div>
+        <h2 class="section-heading">A Destination Built for<br>True Enthusiasts</h2>
+        <p class="section-body">Nestled in the quiet township of Orepuki on New Zealand's breathtaking Southern Scenic Route, the Orepuki Classic Car and Bike Destination is a passion project turned landmark. We showcase a remarkable collection of vintage and classic vehicles — each one carefully preserved and each one with a story worth hearing.</p>
         <div class="about-features">
-          <div class="feature-item"><span class="feature-icon">🚗</span> Vintage cars spanning six decades of motoring history</div>
-          <div class="feature-item"><span class="feature-icon">🏍️</span> Classic motorcycles from around the world</div>
-          <div class="feature-item"><span class="feature-icon">🌊</span> Breathtaking coastal backdrop on the Southern Scenic Route</div>
-          <div class="feature-item"><span class="feature-icon">📸</span> Photo-friendly venue — every angle tells a story</div>
+          <div class="about-feat">
+            <div class="feat-icon">🚗</div>
+            <div class="feat-body">
+              <h4>Iconic Vehicles on Display</h4>
+              <p>From gleaming pre-war classics to beloved New Zealand&ndash;spec models, the collection spans generations of motoring history.</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon">🛣️</div>
+            <div class="feat-body">
+              <h4>Right on the Southern Scenic Route</h4>
+              <p>A natural and rewarding stop between Riverton and Tuatapere — where the scenery outside matches the beauty inside.</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon">📸</div>
+            <div class="feat-body">
+              <h4>Photography Welcome</h4>
+              <p>Get up close with chrome, patina, and period detail — every visit produces something worth photographing.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- EXPERIENCES -->
-  <section id="experiences" style="padding: 6rem 5vw;">
-    <div class="experiences">
-      <div class="experiences-header">
-        <div class="section-label">What We Offer</div>
-        <h2>Something for Every Enthusiast</h2>
-        <p>Whether you're a die-hard petrolhead, a photography enthusiast, or just passing through — there's something here that'll stop you in your tracks.</p>
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="services-inner">
+      <div class="services-head reveal">
+        <div class="section-tag">What We Offer</div>
+        <h2 class="section-heading">More Than Just a Drive-Past</h2>
+        <p class="section-body">Whether you're a lifelong petrolhead or simply a curious traveller passing through, there's something here for everyone at Orepuki Classic.</p>
       </div>
-      <div class="exp-grid">
-        <div class="exp-card">
-          <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80" alt="Classic car collection" loading="lazy" />
-          <div class="exp-card-body">
-            <h3>Classic Car Collection</h3>
-            <p>Wander through rows of beautifully preserved classics — American muscle, British icons, European racers, and rare New Zealand builds. Every vehicle has a tale to tell.</p>
-          </div>
+      <div class="services-grid">
+        <div class="svc-card">
+          <div class="svc-icon">🚘</div>
+          <h3>Classic Car Collection</h3>
+          <p>Browse an ever-growing display of iconic New Zealand and international vehicles — each lovingly maintained and thoughtfully presented.</p>
         </div>
-        <div class="exp-card">
-          <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=600&q=80" alt="Vintage motorcycles" loading="lazy" />
-          <div class="exp-card-body">
-            <h3>Vintage Motorcycles</h3>
-            <p>From pre-war singles to legendary superbikes of the 70s and 80s. Our two-wheeled collection celebrates the engineers and riders who defined an era.</p>
-          </div>
+        <div class="svc-card">
+          <div class="svc-icon">🏍️</div>
+          <h3>Vintage Motorcycles</h3>
+          <p>From early British singles to Japanese two-stroke legends — our bike display is a highlight for any two-wheel enthusiast.</p>
         </div>
-        <div class="exp-card">
-          <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=600&q=80" alt="Southern Scenic Route" loading="lazy" />
-          <div class="exp-card-body">
-            <h3>Coastal Location</h3>
-            <p>Right on the Southern Scenic Route, with the wild Southland coastline as your backdrop. Combine a visit with a drive along one of New Zealand's most spectacular roads.</p>
-          </div>
+        <div class="svc-card">
+          <div class="svc-icon">🗺️</div>
+          <h3>Scenic Route Stop</h3>
+          <p>A perfect break point on the Southern Scenic Route — stretch your legs, soak in some real Southland character, and explore the collection.</p>
         </div>
-        <div class="exp-card">
-          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=80" alt="Photography sessions" loading="lazy" />
-          <div class="exp-card-body">
-            <h3>Photography & Events</h3>
-            <p>The perfect backdrop for automotive photography, car club events, or private tours. Contact us to arrange a dedicated session or group visit.</p>
-          </div>
+        <div class="svc-card">
+          <div class="svc-icon">📖</div>
+          <h3>Vehicle Histories</h3>
+          <p>Every vehicle has a story. Learn about the origins, past owners, and journeys of the collection's most treasured pieces.</p>
         </div>
-        <div class="exp-card">
-          <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&q=80" alt="Vehicle history" loading="lazy" />
-          <div class="exp-card-body">
-            <h3>Guided Stories</h3>
-            <p>Each vehicle has a provenance. Talk with the team — passionate enthusiasts who can share the history, restoration journey, and quirks behind every machine.</p>
-          </div>
+        <div class="svc-card">
+          <div class="svc-icon">🎉</div>
+          <h3>Private Events &amp; Club Visits</h3>
+          <p>Hosting a car club meetup, a private viewing, or a group excursion? We love welcoming enthusiasts — get in touch to arrange it.</p>
         </div>
-        <div class="exp-card">
-          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80" alt="Road trip stop" loading="lazy" />
-          <div class="exp-card-body">
-            <h3>Perfect Road Trip Stop</h3>
-            <p>Heading to or from Fiordland, Te Anau, or Invercargill? Orepuki is the ideal stop-off. Stretch your legs, charge your curiosity, and leave with great memories.</p>
-          </div>
+        <div class="svc-card">
+          <div class="svc-icon">🤝</div>
+          <h3>Vehicle Donations &amp; Enquiries</h3>
+          <p>Have a classic that deserves a good home? Enquiries about additions to the collection are always welcomed and considered.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- GALLERY -->
-  <section class="gallery-section" id="gallery">
+  <section class="gallery" id="gallery">
     <div class="gallery-inner">
-      <div class="gallery-header">
-        <div class="section-label">Gallery</div>
-        <h2>See It for Yourself</h2>
+      <div class="gallery-head reveal">
+        <div class="section-tag">The Collection</div>
+        <h2 class="section-heading white">A Glimpse of What Awaits</h2>
+        <p class="section-body light" style="margin: 0.75rem auto 0; text-align: center;">From polished chrome to patina&rsquo;d perfection — every vehicle is a chapter in New Zealand's automotive story.</p>
       </div>
       <div class="gallery-grid">
-        <div class="gallery-item tall">
-          <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&q=80" alt="Classic car interior" loading="lazy" />
+        <div class="gal-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&q=85"
+            alt="Vintage classic car at Orepuki"
+          >
+          <div class="gal-overlay"></div>
         </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=600&q=80" alt="Vintage motorcycle detail" loading="lazy" />
+        <div class="gal-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=85"
+            alt="Vintage motorcycle on display"
+          >
+          <div class="gal-overlay"></div>
         </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Classic car lineup" loading="lazy" />
-        </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1612345651145-f99bb3cb6ab8?w=600&q=80" alt="Vintage car chrome detail" loading="lazy" />
-        </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=600&q=80" alt="Southland coastal road" loading="lazy" />
+        <div class="gal-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=85"
+            alt="Classic sports car in the collection"
+          >
+          <div class="gal-overlay"></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- REVIEWS -->
-  <section id="reviews" style="padding: 6rem 5vw;">
-    <div class="reviews">
-      <div class="reviews-header">
-        <div class="section-label">Google Reviews</div>
-        <div class="rating-summary">
-          <div class="rating-num">4.8</div>
-          <div class="stars-big">★★★★★</div>
+  <section class="reviews" id="reviews">
+    <div class="reviews-inner">
+      <div class="reviews-top">
+        <div class="reveal">
+          <div class="section-tag">Google Reviews</div>
+          <h2 class="section-heading">Loved by Visitors</h2>
         </div>
-        <div class="rating-count">Based on Google reviews</div>
-        <h2 style="margin-top:1rem;">What Visitors Say</h2>
+        <div class="reviews-score reveal">
+          <div class="score-num">5.0</div>
+          <div class="score-detail">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="label">Based on Google Reviews</div>
+          </div>
+        </div>
       </div>
       <div class="reviews-grid">
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">"An absolute gem hidden on the Southern Scenic Route. The collection is incredible — cars and bikes I've never seen in person before. Could have spent hours there. A must-stop if you're driving through Southland."</p>
-          <div class="review-author">
-            <div class="review-avatar">MH</div>
+        <div class="rev-card">
+          <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="rev-text">"An absolute gem hiding in plain sight on the Southern Scenic Route. We almost drove past and I'm so glad we didn't. The collection is incredible — some real rarities you wouldn't see anywhere else in New Zealand."</p>
+          <div class="rev-author">
+            <div class="rev-avatar">TW</div>
             <div>
-              <div class="review-name">Mark H.</div>
-              <div class="review-meta">Invercargill · Google Review</div>
+              <div class="rev-name">Tom W.</div>
+              <div class="rev-date">Google Review</div>
             </div>
           </div>
         </div>
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">"Stumbled across this place on a road trip and couldn't believe what we found. Genuinely impressive collection — very well kept. The setting with the coast behind it makes for incredible photos too."</p>
-          <div class="review-author">
-            <div class="review-avatar">SB</div>
+        <div class="rev-card">
+          <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="rev-text">"A must-stop for any petrolhead doing the scenic route. The bikes alone are worth pulling over for — so much history in one spot. Friendly, welcoming, and genuinely impressive. Loved every minute."</p>
+          <div class="rev-author">
+            <div class="rev-avatar">SR</div>
             <div>
-              <div class="review-name">Sarah B.</div>
-              <div class="review-meta">Queenstown · Google Review</div>
+              <div class="rev-name">Sarah R.</div>
+              <div class="rev-date">Google Review</div>
             </div>
           </div>
         </div>
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">"Took a detour specifically to visit and it was 100% worth it. The bikes especially are in beautiful condition. Friendly, knowledgeable owners who clearly love what they do. Highly recommend."</p>
-          <div class="review-author">
-            <div class="review-avatar">DT</div>
+        <div class="rev-card">
+          <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="rev-text">"We were on a road trip and stumbled across this place — it ended up being one of the best stops of the whole journey. The vehicles are stunning and the stories behind them make the whole experience even better."</p>
+          <div class="rev-author">
+            <div class="rev-avatar">MK</div>
             <div>
-              <div class="review-name">Dave T.</div>
-              <div class="review-meta">Christchurch · Google Review</div>
+              <div class="rev-name">Mike K.</div>
+              <div class="rev-date">Google Review</div>
             </div>
           </div>
         </div>
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">"Perfect stop on the way to Tuatapere. My kids were as fascinated as I was. Some of these cars you simply never see on the road anymore. Really unique experience in a stunning location."</p>
-          <div class="review-author">
-            <div class="review-avatar">JR</div>
-            <div>
-              <div class="review-name">James R.</div>
-              <div class="review-meta">Dunedin · Google Review</div>
-            </div>
-          </div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">"One of the best surprises of our South Island road trip. The atmosphere here is special — there's real passion behind the collection. We'll definitely stop again next time we're in the area."</p>
-          <div class="review-author">
-            <div class="review-avatar">KL</div>
-            <div>
-              <div class="review-name">Karen L.</div>
-              <div class="review-meta">Wellington · Google Review</div>
-            </div>
-          </div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">"Came for the bikes, stayed for the cars. Every single piece is in remarkable condition. The coastal scenery makes it feel like you've stepped into a motoring dream. Absolutely brilliant."</p>
-          <div class="review-author">
-            <div class="review-avatar">NW</div>
-            <div>
-              <div class="review-name">Nick W.</div>
-              <div class="review-meta">Auckland · Google Review</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="google-badge">
-        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-        Verified Google Reviews
       </div>
     </div>
   </section>
 
   <!-- CONTACT -->
-  <section class="contact-section" id="contact">
+  <section class="contact" id="contact">
     <div class="contact-inner">
-      <div class="contact-info">
-        <div class="section-label">Get in Touch</div>
-        <h2>Plan Your<br><span>Visit Today</span></h2>
-        <p>Heading through Southland? Organising a car club outing? Want to know more about the collection? We'd love to hear from you.</p>
-        <div class="contact-details">
-          <div class="contact-item">
-            <div class="contact-icon">📍</div>
-            <div class="contact-item-text">
+      <div class="contact-left reveal">
+        <div class="section-tag">Get in Touch</div>
+        <h2 class="section-heading">Plan Your Visit<br>Today</h2>
+        <p class="section-body">Whether you're plotting a Southern Scenic Route stop or making the trip out to Orepuki especially — we'd love to see you. Reach out to plan your visit or ask anything about the collection.</p>
+        <div class="contact-items">
+          <div class="c-item">
+            <div class="c-icon">📍</div>
+            <div class="c-text">
               <strong>Location</strong>
-              <span>Orepuki, Southland, New Zealand<br>On the Southern Scenic Route (SH99)</span>
+              <span>Orepuki, Southland, New Zealand</span>
             </div>
           </div>
-          <div class="contact-item">
-            <div class="contact-icon">📞</div>
-            <div class="contact-item-text">
+          <div class="c-item">
+            <div class="c-icon">📞</div>
+            <div class="c-text">
               <strong>Phone</strong>
               <a href="tel:0276541120">027 654 1120</a>
             </div>
           </div>
-          <div class="contact-item">
-            <div class="contact-icon">🕐</div>
-            <div class="contact-item-text">
-              <strong>Hours</strong>
-              <span>Open daily — contact us for current times</span>
+          <div class="c-item">
+            <div class="c-icon">✉️</div>
+            <div class="c-text">
+              <strong>Email</strong>
+              <a href="mailto:sam@mrroofer.co.nz">sam@mrroofer.co.nz</a>
+            </div>
+          </div>
+          <div class="c-item">
+            <div class="c-icon">🕐</div>
+            <div class="c-text">
+              <strong>Opening Hours</strong>
+              <span>Open most days — call ahead to confirm</span>
             </div>
           </div>
         </div>
       </div>
-      <div class="contact-form">
-        <h3>Send Us a Message</h3>
+      <div class="form-box reveal">
+        <h3>Send an Enquiry</h3>
         <form action="https://api.staticforms.xyz/submit" method="post">
-          <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6" />
-          <input type="hidden" name="redirectTo" value="https://orepuki-classic-car-and-bike-destination-demo.vercel.app?sent=1" />
-          <div class="form-row">
-            <div class="form-group">
+          <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6">
+          <div class="f-row">
+            <div class="f-group">
               <label>First Name</label>
-              <input type="text" name="firstName" placeholder="Jane" required />
+              <input type="text" name="firstName" placeholder="First name" required>
             </div>
-            <div class="form-group">
+            <div class="f-group">
               <label>Last Name</label>
-              <input type="text" name="lastName" placeholder="Smith" required />
+              <input type="text" name="lastName" placeholder="Last name" required>
             </div>
           </div>
-          <div class="form-group">
+          <div class="f-group">
             <label>Email Address</label>
-            <input type="email" name="email" placeholder="jane@example.com" required />
+            <input type="email" name="email" placeholder="your@email.com" required>
           </div>
-          <div class="form-group">
-            <label>Phone (optional)</label>
-            <input type="tel" name="phone" placeholder="021 000 0000" />
-          </div>
-          <div class="form-group">
-            <label>Reason for Visit</label>
-            <select name="visitType" required>
+          <div class="f-group">
+            <label>Reason for Enquiry</label>
+            <select name="service" required>
               <option value="" disabled selected>Select a reason</option>
-              <option>Casual visit / road trip stop</option>
-              <option>Car club or group event</option>
-              <option>Photography session</option>
-              <option>General enquiry</option>
-              <option>Other</option>
+              <option value="Planning a Visit">Planning a Visit</option>
+              <option value="Group or Club Visit">Group or Club Visit</option>
+              <option value="Private Event">Private Event Enquiry</option>
+              <option value="Vehicle Donation">Vehicle Donation / Addition</option>
+              <option value="General Enquiry">General Enquiry</option>
             </select>
           </div>
-          <div class="form-group">
+          <div class="f-group">
             <label>Message</label>
-            <textarea name="message" placeholder="Tell us about your visit or ask a question..."></textarea>
+            <textarea name="message" placeholder="Tell us about your visit or enquiry..." required></textarea>
           </div>
-          <button type="submit" class="form-submit">Send Message →</button>
+          <button type="submit" class="f-submit">Send Enquiry &rarr;</button>
         </form>
       </div>
     </div>
@@ -742,31 +973,45 @@
 
   <!-- FOOTER -->
   <footer>
-    <div class="footer-brand">
-      Orepuki Classic Car &amp; Bike Destination
-      <span>Southern Scenic Route, Southland, NZ · 027 654 1120</span>
+    <div class="footer-inner">
+      <div class="f-logo">Orepuki <span>Classic</span> Car &amp; Bike Destination</div>
+      <ul class="f-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">What We Offer</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="f-copy">&copy; 2025 Orepuki Classic Car &amp; Bike Destination</div>
     </div>
-    <p>© 2025 Orepuki Classic Car &amp; Bike Destination. All rights reserved.</p>
   </footer>
 
   <script>
-    // Sticky nav
-    const navbar = document.getElementById('navbar');
+    const nav = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 60);
+      nav.classList.toggle('scrolled', window.scrollY > 60);
     });
 
-    // Scroll reveal
+    const heroBg = document.getElementById('heroBg');
+    setTimeout(() => heroBg.classList.add('loaded'), 80);
+    window.addEventListener('scroll', () => {
+      heroBg.style.transform = 'translateY(' + (window.scrollY * 0.28) + 'px) scale(1.06)';
+    }, { passive: true });
+
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 80);
-          observer.unobserve(entry.target);
-        }
-      });
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.1 });
 
-    document.querySelectorAll('.exp-card, .review-card').forEach(el => observer.observe(el));
+    document.querySelectorAll('.reveal, .svc-card, .rev-card').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.svc-card').forEach((c, i) => {
+      c.style.transition = 'opacity 0.55s ease ' + (i * 0.07) + 's, transform 0.55s ease ' + (i * 0.07) + 's, box-shadow 0.25s';
+    });
+
+    document.querySelectorAll('.rev-card').forEach((c, i) => {
+      c.style.transition = 'opacity 0.55s ease ' + (i * 0.1) + 's, transform 0.55s ease ' + (i * 0.1) + 's';
+    });
   </script>
+
 </body>
 </html>
