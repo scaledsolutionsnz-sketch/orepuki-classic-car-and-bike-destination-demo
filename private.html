@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private Feedback | Orepuki Classic Car & Bike Destination</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #111111;
+      --accent: #c8870a;
+      --accent-light: #e8b033;
+      --off-white: #f8f6f1;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--off-white);
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    nav {
+      background: var(--primary);
+      padding: 1rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 900;
+      font-size: 1rem;
+      color: #fff;
+      text-decoration: none;
+    }
+    .nav-brand span { color: var(--accent); }
+    .nav-back { font-size: 0.83rem; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+    .nav-back:hover { color: var(--accent); }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.09);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      background: rgba(200,135,10,0.1);
+      border: 1px solid rgba(200,135,10,0.2);
+      border-radius: 16px;
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 0.65rem;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 0.925rem;
+      color: #666;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .f-group { margin-bottom: 1.1rem; }
+
+    .f-group label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 0.45rem;
+    }
+
+    .f-group input,
+    .f-group select,
+    .f-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: #222;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+
+    .f-group input:focus,
+    .f-group select:focus,
+    .f-group textarea:focus { border-color: var(--accent); }
+
+    .f-group textarea { resize: vertical; min-height: 130px; }
+
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.1rem; }
+
+    .f-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--accent);
+      color: #111;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .f-submit:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(200,135,10,0.35);
+    }
+
+    /* Success state */
+    .success-state {
+      display: none;
+      text-align: center;
+    }
+
+    .success-state .tick {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, #4caf50, #66bb6a);
+      border-radius: 50%;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .success-state h2 {
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 0.75rem;
+    }
+
+    .success-state p {
+      font-size: 0.925rem;
+      color: #666;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .home-link {
+      display: inline-block;
+      padding: 0.9rem 2.25rem;
+      background: var(--accent);
+      color: #111;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .home-link:hover { background: var(--accent-light); }
+
+    footer {
+      background: #080808;
+      padding: 1.75rem 5%;
+      text-align: center;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.28);
+    }
+
+    @media (max-width: 540px) {
+      .card { padding: 2rem 1.5rem; }
+      .f-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-brand">Orepuki <span>Classic</span> Car &amp; Bike</a>
+    <a href="index.html" class="nav-back">&larr; Back to site</a>
+  </nav>
+
+  <main>
+    <div class="card">
+      <!-- Form state -->
+      <div id="form-state">
+        <div class="card-icon">&#128172;</div>
+        <h1>Share Your Feedback</h1>
+        <p class="subtitle">Your feedback is completely private and goes directly to us. We genuinely want to know how we can do better — thank you for taking the time.</p>
+
+        <form action="https://api.staticforms.xyz/submit" method="post" id="private-form">
+          <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6">
+          <input type="hidden" name="subject" value="Private Feedback — Orepuki Classic Car & Bike Destination">
+
+          <div class="f-row">
+            <div class="f-group">
+              <label>Your Name</label>
+              <input type="text" name="name" placeholder="First name" required>
+            </div>
+            <div class="f-group">
+              <label>Email</label>
+              <input type="email" name="email" placeholder="your@email.com" required>
+            </div>
+          </div>
+
+          <div class="f-group">
+            <label>Your Rating</label>
+            <select name="rating" required>
+              <option value="" disabled selected>Select a rating</option>
+              <option value="1 star">1 Star — Poor</option>
+              <option value="2 stars">2 Stars — Below expectations</option>
+              <option value="3 stars">3 Stars — It was okay</option>
+            </select>
+          </div>
+
+          <div class="f-group">
+            <label>What Could We Improve?</label>
+            <textarea name="message" placeholder="Tell us what you experienced and what we could do better — all feedback is welcomed..." required></textarea>
+          </div>
+
+          <button type="submit" class="f-submit" id="submit-btn">Send Private Feedback &rarr;</button>
+        </form>
+      </div>
+
+      <!-- Success state -->
+      <div class="success-state" id="success-state">
+        <div class="tick">&#10003;</div>
+        <h2>Thank You for Your Feedback</h2>
+        <p>We&rsquo;ve received your message and we take it seriously. We&rsquo;ll review it carefully and do our best to improve the experience for every visitor.</p>
+        <a href="index.html" class="home-link">Back to Our Site</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>&copy; 2025 Orepuki Classic Car &amp; Bike Destination &bull; Southland, New Zealand</footer>
+
+  <script>
+    document.getElementById('private-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
+      const formData = new FormData(this);
+      const data = {};
+      formData.forEach((v, k) => data[k] = v);
+
+      try {
+        const res = await fetch('https://api.staticforms.xyz/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const json = await res.json();
+        if (json.success) {
+          document.getElementById('form-state').style.display = 'none';
+          document.getElementById('success-state').style.display = 'block';
+        } else {
+          throw new Error();
+        }
+      } catch {
+        btn.disabled = false;
+        btn.textContent = 'Send Private Feedback →';
+        alert('Something went wrong. Please call us on 027 654 1120.');
+      }
+    });
+  </script>
+
+</body>
+</html>
